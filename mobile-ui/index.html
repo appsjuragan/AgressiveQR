@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="theme-color" content="#0f0f1a" />
+    <meta name="description" content="Scan and decode AggressiveQR ultra-compressed QR codes with live camera or image upload." />
+    <title>AggressiveQR Scanner</title>
+    <!-- No external CDN — fonts bundled locally -->
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <h1>AggressiveQR <span>Scanner</span></h1>
+      </header>
+
+      <!-- Mode Tabs -->
+      <div class="mode-tabs">
+        <button class="mode-btn active" id="btn-camera">Camera</button>
+        <button class="mode-btn" id="btn-upload">Upload</button>
+      </div>
+
+      <!-- Camera View -->
+      <section id="camera-view" class="view active">
+        <div class="camera-container">
+          <video id="camera-feed" autoplay playsinline muted></video>
+          <div class="scan-overlay">
+            <div class="scan-frame">
+              <span class="corner tl"></span>
+              <span class="corner tr"></span>
+              <span class="corner bl"></span>
+              <span class="corner br"></span>
+            </div>
+          </div>
+          <div id="camera-placeholder" class="camera-placeholder">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/>
+              <circle cx="12" cy="13" r="4"/>
+            </svg>
+            <p>Tap to start camera</p>
+          </div>
+        </div>
+        <div class="camera-controls">
+          <button id="start-btn" class="action-btn">Start Camera</button>
+          <button id="flip-btn" class="icon-btn" title="Flip Camera" hidden>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 4v6h6M23 20v-6h-6"/>
+              <path d="M20.49 9A9 9 0 005.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 013.51 15"/>
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- Upload View -->
+      <section id="upload-view" class="view">
+        <div id="drop-zone" class="drop-zone">
+          <input type="file" id="file-input" accept="image/*" hidden />
+          <div class="drop-content" id="drop-content">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+            </svg>
+            <p>Tap to select or drop image</p>
+            <span class="hint">PNG · JPG · WEBP</span>
+          </div>
+          <img id="preview-img" class="preview-img" hidden alt="QR preview" />
+          <button id="clear-btn" class="clear-btn" hidden>Clear</button>
+        </div>
+      </section>
+
+      <!-- Result -->
+      <section id="result-section" class="result-section hidden">
+        <div class="result-header">
+          <span class="result-label">Decoded Result</span>
+          <button id="copy-btn" class="copy-btn">Copy</button>
+        </div>
+        <pre id="result-text" class="result-text"></pre>
+        <div class="result-meta">
+          <span id="result-strategy" class="badge"></span>
+          <span id="result-size" class="result-size-label"></span>
+        </div>
+      </section>
+
+      <!-- Status bar -->
+      <div id="status" class="status">Ready</div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

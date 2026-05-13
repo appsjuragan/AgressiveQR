@@ -1,0 +1,22 @@
+{
+  "name": "aggressive-qr",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Ultra-compact QR code generation with adaptive hybrid compression",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "jsqr": "^1.4.0",
+    "qrcode": "^1.5.3"
+  },
+  "devDependencies": {
+    "@types/qrcode": "^1.5.5",
+    "typescript": "^5.4.5",
+    "vite": "^5.2.11"
+  }
+}

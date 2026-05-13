@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aggressive QR | Ultra Compression</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <div class="logo">
+          <span class="logo-icon">🚀</span>
+          <h1>Aggressive<span>QR</span></h1>
+        </div>
+        <p class="subtitle">Ultra-compact QR generation with adaptive compression</p>
+      </header>
+
+      <main>
+        <section class="encoder-section">
+          <div class="card glass">
+            <div class="card-header">
+              <h2>Encoder</h2>
+              <div class="badge" id="strategy-badge">Adaptive</div>
+            </div>
+            <textarea id="input-text" placeholder="Enter text, URL, vCard, or emoji..."></textarea>
+
+            <div class="stats-grid">
+              <div class="stat-item">
+                <span class="label">Original</span>
+                <span class="value" id="orig-size">0 B</span>
+              </div>
+              <div class="stat-item">
+                <span class="label">Compressed</span>
+                <span class="value" id="comp-size">0 B</span>
+              </div>
+              <div class="stat-item highlighted">
+                <span class="label">Ratio</span>
+                <span class="value" id="ratio-val">0%</span>
+              </div>
+            </div>
+
+            <!-- Compact output section -->
+            <div class="output-section">
+              <div class="output-header">
+                <span class="label">Compact Output</span>
+                <div class="format-selector">
+                  <button class="format-btn active" data-format="base64">Base64</button>
+                  <button class="format-btn" data-format="base85">Base85</button>
+                  <button class="format-btn" data-format="hex">Hex</button>
+                </div>
+              </div>
+              <div class="output-box">
+                <code id="compact-output" class="compact-output"></code>
+                <div class="output-meta">
+                  <span id="output-len">0 chars</span>
+                  <button id="copy-output-btn" class="copy-btn" title="Copy">📋</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card qr-card glass">
+            <div id="qr-container">
+              <canvas id="qr-canvas"></canvas>
+            </div>
+            <div class="qr-actions">
+              <button id="download-btn" class="btn secondary">Download PNG</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="decoder-section">
+          <div class="card glass">
+            <div class="card-header">
+              <h2>Decoder</h2>
+            </div>
+
+            <div class="decoder-tabs">
+              <button class="tab-btn active" data-tab="text-decode">📝 Text Input</button>
+              <button class="tab-btn" data-tab="image-decode">📷 Scan QR Image</button>
+            </div>
+
+            <!-- Text decode tab -->
+            <div id="text-decode" class="tab-content active">
+              <div class="decoder-input-group">
+                <input type="text" id="decode-input" placeholder="Paste compressed string here...">
+                <button id="decode-btn" class="btn primary">Decode</button>
+              </div>
+              <div class="format-selector" style="margin-top: 0.5rem; align-self: flex-start;">
+                <button class="dec-format-btn active" data-format="base64">Base64</button>
+                <button class="dec-format-btn" data-format="base85">Base85</button>
+                <button class="dec-format-btn" data-format="hex">Hex</button>
+              </div>
+            </div>
+
+            <!-- Image decode tab -->
+            <div id="image-decode" class="tab-content">
+              <div id="drop-zone" class="drop-zone">
+                <input type="file" id="qr-file-input" accept="image/*" hidden>
+                <div class="drop-zone-content">
+                  <span class="drop-icon">📤</span>
+                  <p>Drop QR image here or <button id="browse-btn" class="browse-link">browse</button></p>
+                  <span class="drop-hint">Supports PNG, JPG, WEBP</span>
+                </div>
+                <img id="preview-image" class="preview-image" hidden>
+              </div>
+            </div>
+
+            <div class="decoder-output">
+              <div class="label">Decoded Output:</div>
+              <pre id="decoded-text" class="placeholder">Results will appear here...</pre>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <p>Built with Ultra-Compression Pipeline v3.0</p>
+      </footer>
+    </div>
+    <script type="module" src="/main.ts"></script>
+  </body>
+</html>

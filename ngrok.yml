@@ -1,7 +1,0 @@
-version: "2"
-authtoken: 27mGLQWZ26hS24lmmF0qqLbY28B_6dGs1SUwDbhDRenVdJ3bD
-tunnels:
-  unified:
-    proto: http
-    addr: 9099
-    inspect: true

@@ -5,3 +5,16 @@ dist/
 Thumbs.db
 *.exe
 *.yaml
+*.yml
+*.env
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+*.bak
+*.tmp
+*.swp
+*.zip
+*.tar.gz
+*.7z
+*.pdf
